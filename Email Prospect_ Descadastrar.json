@@ -1,0 +1,280 @@
+{
+  "name": "Email Prospect| Descadastrar",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "952adfe9-ac8d-4b6a-a865-29ed627ba114",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -480,
+        0
+      ],
+      "id": "65e3aa71-c22d-47f0-b814-f22498c5e54c",
+      "name": "Webhook",
+      "webhookId": "952adfe9-ac8d-4b6a-a865-29ed627ba114"
+    },
+    {
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "27112c5c-aea4-4b62-a64f-32ffa18ce977",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1Q1JRVZfoWPsoexXe4j-Fk0vumv5m23mD6VEQBeRk9Cw",
+          "mode": "list",
+          "cachedResultName": "Descadastro-email",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q1JRVZfoWPsoexXe4j-Fk0vumv5m23mD6VEQBeRk9Cw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q1JRVZfoWPsoexXe4j-Fk0vumv5m23mD6VEQBeRk9Cw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Webhook').item.json.body.email }}",
+            "Rasões": "={{ $json.body.reasons.join(', ') }}",
+            "Data": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Rasões",
+              "displayName": "Rasões",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        0
+      ],
+      "id": "ecc4478e-7fb0-4954-942c-c9e07f2378f4",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EJonXxF7uzwVqSPm",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        464,
+        0
+      ],
+      "id": "be6d5e97-5f2d-44d1-8fe7-65eec7a0d5ef",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "content": "## Configure este nó \n\nO nó webhook (`webhook.body`) deve receber um JSON:\n```\n{\n    \"email\":\"contato@dreamcasa.com.br\",\n    \"reasons\":[],\n    \"timestamp\":\"2025-12-12T14:19:29.852Z\"\n}\n```\n\nA tabela deve conter as seguintes colunas: \n- Email\n- Razões\n- Data",
+        "height": 544,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "4c896ed1-566d-421c-a669-3184c2b449d9",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "alvaro-neves-learn.app.n8n.cloud",
+            "content-length": "142",
+            "accept-encoding": "gzip, br",
+            "authorization": "Bearer 123456",
+            "cdn-loop": "cloudflare; loops=1; subreqs=2",
+            "cf-connecting-ip": "2a06:98c0:3600::103",
+            "cf-ew-via": "14",
+            "cf-ipcountry": "BR",
+            "cf-ray": "99adfff2e1bce10b-GIG",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "x-forwarded-for": "2a06:98c0:3600::103, 172.70.140.29",
+            "x-forwarded-host": "alvaro-neves-learn.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-61-6d55649f6f-lwr2j",
+            "x-is-trusted": "yes",
+            "x-real-ip": "2a06:98c0:3600::103"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "email": "alvinhoo.mota@gmail.com",
+            "reasons": [
+              "muitos-emails",
+              "nao-relevante",
+              "nao-solicitei",
+              "outro"
+            ],
+            "timestamp": "2025-11-07T15:52:47.736Z"
+          },
+          "webhookUrl": "https://alvaro-neves-learn.app.n8n.cloud/webhook-test/descadastrar",
+          "executionMode": "test"
+        }
+      }
+    ],
+    "Respond to Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "alvaro-neves-learn.app.n8n.cloud",
+            "content-length": "142",
+            "accept-encoding": "gzip, br",
+            "authorization": "Bearer 123456",
+            "cdn-loop": "cloudflare; loops=1; subreqs=2",
+            "cf-connecting-ip": "2a06:98c0:3600::103",
+            "cf-ew-via": "14",
+            "cf-ipcountry": "BR",
+            "cf-ray": "99adfff2e1bce10b-GIG",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "x-forwarded-for": "2a06:98c0:3600::103, 172.70.140.29",
+            "x-forwarded-host": "alvaro-neves-learn.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-61-6d55649f6f-lwr2j",
+            "x-is-trusted": "yes",
+            "x-real-ip": "2a06:98c0:3600::103"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "email": "alvinhoo.mota@gmail.com",
+            "reasons": [
+              "muitos-emails",
+              "nao-relevante",
+              "nao-solicitei",
+              "outro"
+            ],
+            "timestamp": "2025-11-07T15:52:47.736Z"
+          },
+          "webhookUrl": "https://alvaro-neves-learn.app.n8n.cloud/webhook-test/descadastrar",
+          "executionMode": "test"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ed86ada0-592c-4402-bd3f-bd17402dedb1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d3d3864850573741c80cf3071c527904b0aeb2a3a804c955af19073a6492016a"
+  },
+  "id": "Ltb55xJk4vVbyYmT",
+  "tags": [
+    {
+      "updatedAt": "2025-12-12T14:10:42.874Z",
+      "createdAt": "2025-12-12T14:10:42.874Z",
+      "id": "jNk7zj5GO5uCua7N",
+      "name": "compartilhar"
+    }
+  ]
+}

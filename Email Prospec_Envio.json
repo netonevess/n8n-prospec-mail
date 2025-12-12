@@ -1,0 +1,992 @@
+{
+  "name": "Email Prospec|Envio",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        0
+      ],
+      "id": "be0f2cd0-19ff-4799-8ccb-6a57b84140cd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "10jzTPpRlEF68gmkeisrFqhqBKIh9Oa9oUgKI42mluh4",
+          "mode": "list",
+          "cachedResultName": "CNPJs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10jzTPpRlEF68gmkeisrFqhqBKIh9Oa9oUgKI42mluh4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10jzTPpRlEF68gmkeisrFqhqBKIh9Oa9oUgKI42mluh4/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Sent"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "56f22979-669c-4150-9965-38a5e527107b",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EJonXxF7uzwVqSPm",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get row(s) in sheet').item.json['E-mail'] }}",
+        "subject": "=🚀 Bem vindo Subido!",
+        "message": "=<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Email</title>\n    <style>\n        body {\n            margin: 0;\n            padding: 0;\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n            min-height: 100vh;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n        }\n        \n        .email-container {\n            background: white;\n            max-width: 600px;\n            margin: 20px;\n            border-radius: 12px;\n            overflow: hidden;\n            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);\n        }\n        \n        .header {\n            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n            padding: 50px 30px;\n            text-align: center;\n        }\n        \n        .header h1 {\n            color: white;\n            margin: 0;\n            font-size: 42px;\n            font-weight: 700;\n            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);\n            animation: fadeInScale 0.8s ease-out;\n        }\n        \n        .badge {\n            display: inline-block;\n            background: rgba(255, 255, 255, 0.2);\n            backdrop-filter: blur(10px);\n            color: white;\n            padding: 8px 20px;\n            border-radius: 20px;\n            font-size: 14px;\n            font-weight: 600;\n            margin-top: 15px;\n            border: 2px solid rgba(255, 255, 255, 0.3);\n            animation: fadeIn 1s ease-out 0.3s both;\n        }\n        \n        .content {\n            padding: 40px 30px;\n            text-align: center;\n        }\n        \n        .icon {\n            font-size: 64px;\n            margin-bottom: 20px;\n            animation: bounce 2s infinite;\n        }\n        \n        .message {\n            color: #333;\n            font-size: 18px;\n            line-height: 1.6;\n            margin-bottom: 30px;\n        }\n        \n        .footer {\n            background: #f8f9fa;\n            padding: 25px 30px;\n            text-align: center;\n            color: #6c757d;\n            font-size: 14px;\n            border-top: 1px solid #e9ecef;\n        }\n        \n        @keyframes fadeInScale {\n            from {\n                opacity: 0;\n                transform: scale(0.9);\n            }\n            to {\n                opacity: 1;\n                transform: scale(1);\n            }\n        }\n        \n        @keyframes fadeIn {\n            from {\n                opacity: 0;\n                transform: translateY(-10px);\n            }\n            to {\n                opacity: 1;\n                transform: translateY(0);\n            }\n        }\n        \n        @keyframes bounce {\n            0%, 100% {\n                transform: translateY(0);\n            }\n            50% {\n                transform: translateY(-10px);\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"email-container\">\n        <div class=\"header\">\n            <h1>Olá Subido PRO</h1>\n            <span class=\"badge\">✨ Mensagem Especial</span>\n        </div>\n        \n        <div class=\"content\">\n            <div class=\"icon\">🚀</div>\n            <p class=\"message\">\n                Bem-vindo ao próximo nível!<br>\n                Sua jornada PRO começa aqui.\n            </p>\n        </div>\n        \n        <div class=\"footer\">\n            <p>Este é um email de boas-vindas • 2025</p>\n        </div>\n    </div>\n</body>\n</html>",
+        "options": {
+          "senderName": "COLOQUE SEU NOME AQUI"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2080,
+        32
+      ],
+      "id": "e0aaa071-714d-425a-8632-6c245a2acc57",
+      "name": "Send a message",
+      "webhookId": "401c2aff-e188-4a3a-b4a2-661224c83662",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jd9zLfHcLQgG2skU",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f76c57c-9d20-4a64-a80b-d42625124d87",
+              "name": "utm_source",
+              "value": "email",
+              "type": "string"
+            },
+            {
+              "id": "cdd0a96c-a72f-48aa-9767-384ed84e5941",
+              "name": "utm_medium",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "a8d026be-5b26-441f-ad38-b748f261c94b",
+              "name": "utm_campaign",
+              "value": "oct",
+              "type": "string"
+            },
+            {
+              "id": "85275c2a-12bc-4144-9fe1-baced0c13b50",
+              "name": "utm_term",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "7f982626-27df-4b94-a98f-b40403759b12",
+              "name": "utm_content",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "17137fcb-ee72-4d6d-a526-c460af887ce2",
+              "name": "utm_id",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        32
+      ],
+      "id": "b3dc3eb3-e4a8-4640-9204-2d59afb8043e",
+      "name": "UTMs"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst queryString = items.map((item) => {\n  const utms = item.json;\n  let query = \"\";\n  for (const key in utms) {\n    if (utms[key]) {\n      query += `${key}=${utms[key]}&`;\n    }\n  }\n  return { json: { queryString: '?'+query.slice(0, -1) } };\n});\nreturn queryString;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1856,
+        32
+      ],
+      "id": "94cb891a-019c-4e8c-a1a9-4bb9d5ca6a15",
+      "name": "create queryString"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Q1JRVZfoWPsoexXe4j-Fk0vumv5m23mD6VEQBeRk9Cw",
+          "mode": "list",
+          "cachedResultName": "Descadastro-email",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q1JRVZfoWPsoexXe4j-Fk0vumv5m23mD6VEQBeRk9Cw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q1JRVZfoWPsoexXe4j-Fk0vumv5m23mD6VEQBeRk9Cw/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $json['E-mail'] }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1136,
+        16
+      ],
+      "id": "60611dbd-a414-4223-816c-fe0fcee20648",
+      "name": "descadastro",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EJonXxF7uzwVqSPm",
+          "name": "Google Sheets account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "132f0ba1-a95d-4d6a-8e0f-877e3ca70568",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "={{ $('Get row(s) in sheet').item.json['E-mail'] }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1376,
+        16
+      ],
+      "id": "d0352784-e505-4e04-bc98-18245c79952c",
+      "name": "email nao consta",
+      "alwaysOutputData": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        640,
+        0
+      ],
+      "id": "0cc1d254-cb11-4f85-9cf8-ca46c022b9d4",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        -352
+      ],
+      "id": "fc4be6c4-0da0-45a1-b4d7-78f40fbe8dd3",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5aaf6669-6831-4143-bc3e-58f9695be007",
+              "name": "LANDING_PAGE_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "2fa7dfdc-472e-4d4c-b8f3-8150ebbbb8e2",
+              "name": "WHATSAPP_LINK",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "e3aee1d7-4491-46a7-80fd-4005faec13e0",
+              "name": "LOGO_URL",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "dc3aeb36-ad51-40c3-8519-9f6680952d8d",
+      "name": "Links"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f0694a95-e4a6-4d29-940c-4247f35ddc51",
+              "leftValue": "={{ $json.Sent }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        864,
+        16
+      ],
+      "id": "f8fcaa7f-1d82-47d8-87e4-43fe863a6d6e",
+      "name": "ja enviado"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "10jzTPpRlEF68gmkeisrFqhqBKIh9Oa9oUgKI42mluh4",
+          "mode": "list",
+          "cachedResultName": "CNPJs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10jzTPpRlEF68gmkeisrFqhqBKIh9Oa9oUgKI42mluh4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10jzTPpRlEF68gmkeisrFqhqBKIh9Oa9oUgKI42mluh4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "E-mail": "={{ $('Get row(s) in sheet').item.json['E-mail'] }}",
+            "Sent": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "E-mail"
+          ],
+          "schema": [
+            {
+              "id": "CNPJ",
+              "displayName": "CNPJ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Razão Social",
+              "displayName": "Razão Social",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Porte Código",
+              "displayName": "Porte Código",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Porte",
+              "displayName": "Porte",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Capital Social",
+              "displayName": "Capital Social",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Natureza Jurídica Código",
+              "displayName": "Natureza Jurídica Código",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Natureza Jurídica",
+              "displayName": "Natureza Jurídica",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ente Federativo Responsável",
+              "displayName": "Ente Federativo Responsável",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tipo",
+              "displayName": "Tipo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Data de Abertura",
+              "displayName": "Data de Abertura",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Nome Fantasia",
+              "displayName": "Nome Fantasia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Situação Cadastral Código",
+              "displayName": "Situação Cadastral Código",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Situação Cadastral",
+              "displayName": "Situação Cadastral",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Situação Cadastral Data",
+              "displayName": "Situação Cadastral Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Situação Motivo Código",
+              "displayName": "Situação Motivo Código",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Situação Motivo",
+              "displayName": "Situação Motivo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Situação Especial Código",
+              "displayName": "Situação Especial Código",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Situação Especial",
+              "displayName": "Situação Especial",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Situação Especial Data",
+              "displayName": "Situação Especial Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Telefone Principal",
+              "displayName": "Telefone Principal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Telefone Secundário",
+              "displayName": "Telefone Secundário",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "E-mail",
+              "displayName": "E-mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Município IBGE",
+              "displayName": "Município IBGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Logradouro",
+              "displayName": "Logradouro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Número",
+              "displayName": "Número",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Complemento",
+              "displayName": "Complemento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Bairro",
+              "displayName": "Bairro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Cidade",
+              "displayName": "Cidade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "CEP",
+              "displayName": "CEP",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "País Código",
+              "displayName": "País Código",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "País",
+              "displayName": "País",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Atividade Principal Código",
+              "displayName": "Atividade Principal Código",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Atividade Principal",
+              "displayName": "Atividade Principal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Última Atualização",
+              "displayName": "Última Atualização",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Sent",
+              "displayName": "Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2496,
+        240
+      ],
+      "id": "c978c651-c2d1-4b41-9df9-6b08502b80d4",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EJonXxF7uzwVqSPm",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Variáveis (Opcional)\n\nCaso sua intenção seja enviar emails diferentes, é interessante ter o link do Whatsapp e da logomarca para usar sempre que desejar.",
+        "height": 336,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -256,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "ff472e85-5f5a-4d95-924a-60dfbdd8a850",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Lista de emails\n\nObrigatoriamente deve conter as colunas `E-mail`  e `Sent`.\n\nA coluna E-mail vai ser usada no envio;\n\nNa coluna Sent será colocado a data e hora do envio para marcar os emails enviados, evitando que o um destinatário receba mais de uma mensagem por envio. Com isso é possível executar o script 10x sem que um destinatário receba mais de uma mensagem.",
+        "height": 416,
+        "width": 464
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        80,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "57d64bee-aec4-48d9-baef-5626e8dd2abc",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Selecione a tabela de descadastro\n",
+        "height": 304,
+        "width": 304
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1024,
+        -144
+      ],
+      "typeVersion": 1,
+      "id": "8655901a-c439-42ef-9ad9-1dedba2bbbfb",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## UTM que será adicionado nos links (Optional)\n\nCaso sua intenção seja enviar emails diferentes, este nó ajuda a criar UTM para acompanhar as métricas sem necessidade de usar o [Campaign URL Builder](https://ga-dev-tools.google/campaign-url-builder/).\n",
+        "height": 416,
+        "width": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1520,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "0e7e99db-48dd-4eed-ae06-1b12e801e563",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## CONFIGURAÇÃO DE EMAIL\n\nConfigure sua mensagem em html utilize uma IA para cria-la, de preferencia com o [Claude.ai](https://claude.ai/new).\n\nAtenção aos [Limites de envio do Gmail](https://support.google.com/mail/answer/22839?hl=en-GB#zippy=%2Cyou-have-reached-the-limit-for-sending-emails)",
+        "height": 400,
+        "width": 320
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1984,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "8cef39c3-1043-46f4-af3e-bb29e63fc67f",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Selecione a tabela de Emails novamente\nSim, a mesma tabela inicial para que o nó adicione data e hora na coluna Sent.",
+        "height": 336,
+        "width": 336
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2384,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "02ee8321-b56f-4eaa-b7ff-a73b2583a0a9",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UTMs": {
+      "main": [
+        [
+          {
+            "node": "create queryString",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create queryString": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "descadastro": {
+      "main": [
+        [
+          {
+            "node": "email nao consta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email nao consta": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "UTMs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ja enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Links": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ja enviado": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "descadastro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9019571e-3393-4735-aea9-ad3e5df6476a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d3d3864850573741c80cf3071c527904b0aeb2a3a804c955af19073a6492016a"
+  },
+  "id": "5sBHjVH0AqIjdXJU",
+  "tags": [
+    {
+      "updatedAt": "2025-12-12T14:10:42.874Z",
+      "createdAt": "2025-12-12T14:10:42.874Z",
+      "id": "jNk7zj5GO5uCua7N",
+      "name": "compartilhar"
+    }
+  ]
+}
